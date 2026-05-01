@@ -1,0 +1,43 @@
+{
+  "name": "@veyon/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "build": "electron-vite build",
+    "build:renderer": "electron-vite build --renderer",
+    "dev": "electron-vite dev",
+    "dist": "pnpm run build && electron-builder --config electron-builder.yml",
+    "dist:win": "pnpm run build && electron-builder --config electron-builder.yml --win nsis",
+    "dist:mac": "pnpm run build && electron-builder --config electron-builder.yml --mac dmg",
+    "dist:linux": "pnpm run build && electron-builder --config electron-builder.yml --linux AppImage deb",
+    "preview": "electron-vite preview",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^41.3.0",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "^7.3.2",
+    "vitest": "catalog:"
+  },
+  "dependencies": {
+    "keytar": "^7.9.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/icons-material": "^6.4.1",
+    "@mui/material": "^6.4.1",
+    "@veyon/shared": "workspace:*",
+    "@veyon/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.3"
+  }
+}

@@ -1,0 +1,29 @@
+appId: io.veyon.client
+productName: Veyon Client
+directories:
+  output: release
+files:
+  - out/main/**
+  - out/preload/**
+  - out/renderer/**
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+mac:
+  target:
+    - dmg
+  category: public.app-category.education
+  hardenedRuntime: false
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Education

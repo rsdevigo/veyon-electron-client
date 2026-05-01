@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "forceConsistentCasingInFileNames": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@veyon/api-client": ["packages/api-client/src/index.ts"],
+      "@veyon/api-client/*": ["packages/api-client/src/*"],
+      "@veyon/shared": ["packages/shared/src/index.ts"],
+      "@veyon/shared/*": ["packages/shared/src/*"],
+      "@veyon/ui": ["packages/ui/src/index.ts"],
+      "@veyon/ui/*": ["packages/ui/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "**/dist"]
+}

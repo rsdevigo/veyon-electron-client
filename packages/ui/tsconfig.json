@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "src",
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "paths": {
+      "@veyon/api-client": ["../../packages/api-client/src/index.ts"],
+      "@veyon/api-client/*": ["../../packages/api-client/src/*"],
+      "@veyon/shared": ["../../packages/shared/dist/index.d.ts"],
+      "@veyon/shared/*": ["../../packages/shared/dist/*"],
+      "@veyon/ui": ["./src/index.ts"],
+      "@veyon/ui/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "tsup.config.ts", "vitest.config.ts"]
+}
