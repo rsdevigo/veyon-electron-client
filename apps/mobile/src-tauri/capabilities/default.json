@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Minimal core permissions and custom secure-storage commands.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

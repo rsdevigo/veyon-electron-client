@@ -1,0 +1,29 @@
+[package]
+name = "veyon-mobile-app"
+version = "0.1.0"
+description = "Veyon mobile shell (Tauri)"
+authors = ["Veyon"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "veyon_mobile_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "veyon-mobile-app"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+base64 = "0.22"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+ndk-context = "0.1"

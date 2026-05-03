@@ -271,6 +271,17 @@ pnpm lint
 pnpm typecheck
 ```
 
+### 6.5. Mobile Android (Tauri 2 + Vite)
+
+App **`@veyon/mobile`**: mesma UI que web/desktop via `@veyon/ui`, com **`HashRouter`** e bridge `window.veyonDesktop` → comandos Rust `secure_storage_*`.
+
+```bash
+pnpm mobile:dev
+pnpm mobile:android:dev
+```
+
+Para laboratórios (HTTP, TLS, `TAURI_DEV_HOST`, rede Android), consulte [apps/mobile/README.md](apps/mobile/README.md).
+
 ---
 
 ## 7. Build
@@ -323,13 +334,21 @@ pnpm --filter @veyon/web run preview
 
 > **Produção:** ao servir o SPA noutro domínio que o Master Veyon, **CORS** voltará a ser relevante. Use reverso proxy no mesmo domínio, ou configure o Master para CORS conforme política da sua rede.
 
-### 7.4. Pipeline de release (lint + test + build)
+### 7.4. Mobile Android (Tauri)
+
+```bash
+pnpm mobile:android:build
+```
+
+Saída típica nas pastas geradas por Gradle sob `apps/mobile/src-tauri/gen/android/` após a primeira build (ver `.gitignore`). Assinatura de release: [Android Code Signing](https://v2.tauri.app/distribute/sign/android/).
+
+### 7.5. Pipeline de release (lint + test + build)
 
 ```bash
 pnpm run release
 ```
 
-Executa `lint`, `test`, `build:all` e `desktop:dist` (ver `package.json` da raiz).
+Executa `lint`, `test`, `build:all` e `desktop:dist` (ver `package.json` da raiz). O alvo mobile não faz parte deste pipeline por omissão.
 
 ---
 
@@ -339,6 +358,7 @@ Executa `lint`, `test`, `build:all` e `desktop:dist` (ver `package.json` da raiz
 veyon-client/
 ├── apps/
 │   ├── desktop/          # Electron: main, preload, renderer (electron-vite + electron-builder)
+│   ├── mobile/           # Tauri 2 + Android (Vite + React; bridge seguro nativo)
 │   └── web/              # SPA React servida por Vite (proxy /api/v1 em dev)
 ├── packages/
 │   ├── api-client/       # @veyon/api-client — Axios, tipos, domínios da Web API, testes MSW
@@ -355,8 +375,9 @@ Fluxo de dependências principal:
 
 ```text
 apps/desktop ──┐
-apps/web    ──┼──► @veyon/ui ──► @veyon/api-client , @veyon/shared
-              └──► (desktop: keytar, bridge seguro se aplicável)
+apps/mobile ───┼──► @veyon/ui ──► @veyon/api-client , @veyon/shared
+apps/web    ───┘
+              (desktop: keytar; mobile: comandos Tauri `secure_storage_*`)
 ```
 
 ---
